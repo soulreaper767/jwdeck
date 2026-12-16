@@ -11,8 +11,8 @@ import { useView, Crumbs, StatusCounts } from './Weekly.jsx';
 
 // Power BI–style palette
 export const C = {
-  act: '#12239E', bud: '#E66C37', budBar: '#C9CBD3', pos: '#1AAB40', neg: '#D64554', grid: '#EDEDED', ink: '#252423',
-  series: ['#118DFF', '#12239E', '#E66C37', '#6B007B', '#E044A7', '#744EC2', '#D9B300', '#197278', '#D64550', '#1AAB40'],
+  act: '#1C2B4A', bud: '#A8823C', budBar: '#D3CDBF', pos: '#1AAB40', neg: '#D64554', grid: '#EDEDED', ink: '#252423',
+  series: ['#1C2B4A', '#A8823C', '#3E7C8C', '#7A3B48', '#6E8A5A', '#5B6F9E', '#C29B5B', '#2F5D50', '#8C6E9E', '#9A9488'],
 };
 const tip = { borderRadius: 4, border: '1px solid #d0d0d0', fontFamily: 'Times New Roman', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,.12)' };
 const flat = (d) => (d ? Object.fromEntries(d.sections.flatMap((s) => s.rows).filter((x) => x.code).map((x) => [x.code, x])) : {});

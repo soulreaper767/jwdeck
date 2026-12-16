@@ -7,9 +7,9 @@ import { NodeSelect, Seg, Loading, Modal, Logo, PrintButton, PrintHeader } from 
 import { C, KpiCard, ChartCard } from './Overview.jsx';
 
 const STAGE = { lead: 'Lead', proposal: 'Proposal', negotiation: 'Negotiation', awaiting: 'Awaiting confirmation', won: 'Won', lost: 'Lost' };
-const STAGE_C = { lead: '#9AA5CE', proposal: '#118DFF', negotiation: '#744EC2', awaiting: '#E66C37', won: C.pos, lost: C.neg };
+const STAGE_C = { lead: '#A9B1C2', proposal: '#3E7C8C', negotiation: '#1C2B4A', awaiting: '#A8823C', won: C.pos, lost: C.neg };
 const STATUS = { planned: 'Planned', in_progress: 'In progress', done: 'Done', dropped: 'Dropped' };
-const STATUS_C = { planned: '#9AA5CE', in_progress: '#118DFF', done: C.pos, dropped: '#A19F9D' };
+const STATUS_C = { planned: '#A9B1C2', in_progress: '#3E7C8C', done: C.pos, dropped: '#A19F9D' };
 const today = () => new Date().toISOString().slice(0, 10);
 
 // selected node: a company (editable register) or a cluster / group (consolidated, read-only)
@@ -104,7 +104,7 @@ export function Pipeline() {
                   <XAxis type="number" hide />
                   <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 12.5, fill: '#252423' }} axisLine={false} tickLine={false} />
                   <Tooltip formatter={(v) => fv(v, 'amount', unit)} contentStyle={{ fontFamily: 'Times New Roman' }} />
-                  <Bar dataKey="open" name="Open" fill="#118DFF" isAnimationActive={false} barSize={9} radius={2} />
+                  <Bar dataKey="open" name="Open" fill="#3E7C8C" isAnimationActive={false} barSize={9} radius={2} />
                   <Bar dataKey="awaiting" name="Awaiting" fill={STAGE_C.awaiting} isAnimationActive={false} barSize={9} radius={2} />
                   <Bar dataKey="won" name="Won this month" fill={STAGE_C.won} isAnimationActive={false} barSize={9} radius={2} />
                 </BarChart>
@@ -215,7 +215,7 @@ export function Initiatives() {
                     <td className="l">{c.name}</td>
                     {Object.keys(STATUS).map((k) => <td key={k} className="n">{mine.filter((r) => r.status === k).length || ''}</td>)}
                     <td className={`n ${mine.filter(late).length ? 'bad' : ''}`}>{mine.filter(late).length || ''}</td>
-                    <td><div className="prog"><i style={{ width: `${live.length ? live.reduce((a, r) => a + (r.progress || 0), 0) / live.length : 0}%`, background: '#118DFF' }} /><span>{live.length ? Math.round(live.reduce((a, r) => a + (r.progress || 0), 0) / live.length) : 0}%</span></div></td>
+                    <td><div className="prog"><i style={{ width: `${live.length ? live.reduce((a, r) => a + (r.progress || 0), 0) / live.length : 0}%`, background: '#3E7C8C' }} /><span>{live.length ? Math.round(live.reduce((a, r) => a + (r.progress || 0), 0) / live.length) : 0}%</span></div></td>
                   </tr>
                 );
               })}</tbody>
